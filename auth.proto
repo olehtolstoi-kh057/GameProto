@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package core.auth;
+
+service AuthService {
+    rpc Login(LoginRequest) returns (AuthResponse);
+    rpc Register(RegisterRequest) returns (AuthResponse);
+    rpc RefreshToken(RefreshRequest) returns (AuthResponse);
+}
+
+message LoginRequest {
+    string device_id = 1;
+    string platform = 2;       // "android", "ios", "editor"
+}
+
+message RegisterRequest {
+    string device_id = 1;
+    string player_name = 2;
+    string platform = 3;
+}
+
+message RefreshRequest {
+    string refresh_token = 1;
+}
+
+message AuthResponse {
+    bool success = 1;
+    string player_id = 2;
+    string access_token = 3;
+    string refresh_token = 4;
+    int64 expires_at = 5;       // unix timestamp
+    string error_message = 6;
+}

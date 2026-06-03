@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package core.profile;
+
+service ProfileService {
+    rpc GetProfile(GetProfileRequest) returns (PlayerProfileResponse);
+    rpc UpdatePlayerName(UpdateNameRequest) returns (PlayerProfileResponse);
+}
+
+message GetProfileRequest {
+    string player_id = 1;
+}
+
+message PlayerProfileResponse {
+    bool success = 1;
+    PlayerData player = 2;
+    string error_message = 3;
+}
+
+message PlayerData {
+    string player_id = 1;
+    string player_name = 2;
+    string platform = 3;
+    int32 level = 4;
+    int64 experience = 5;
+    int64 created_at = 6;       // unix timestamp
+    int64 last_login_at = 7;
+}
+
+message UpdateNameRequest {
+    string player_id = 1;
+    string new_name = 2;
+}
